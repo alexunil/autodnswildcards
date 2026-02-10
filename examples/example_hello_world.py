@@ -44,7 +44,7 @@ def add_txt_record(domain, record_name='_hello-world', record_value='Hello from 
             print("  • Domain is not configured for DNS management")
             print("\n💡 Solution:")
             print("  1. Log into autodns web interface")
-            print(f"  2. Assign domain '{domain}' to API user 'apiusergy'")
+            print(f"  2. Assign domain '{domain}' to API user")
             print("  3. Or grant API user access to all domains")
             return False
 

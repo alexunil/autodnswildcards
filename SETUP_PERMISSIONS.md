@@ -1,6 +1,6 @@
 # AutoDNS API-Benutzer Berechtigungen einrichten
 
-Dieses Dokument erklärt, wie du dem API-Benutzer `apiusergy` Zugriff auf deine Domains gibst.
+Dieses Dokument erklärt, wie du dem API-Benutzer `my_api_user` Zugriff auf deine Domains gibst.
 
 ## 🎯 Ziel
 
@@ -21,7 +21,7 @@ Clone-Benutzer haben **automatisch Zugriff auf alle Objekte des Parent-Benutzers
    Administration → Benutzerverwaltung → Benutzer
    ```
 
-3. **Benutzer bearbeiten**: Finde den Benutzer `apiusergy`
+3. **Benutzer bearbeiten**: Finde den Benutzer `my_api_user`
 
 4. **Substatus ändern**: Ändere den Substatus auf **"clone"**
    - Ein Clone-Benutzer arbeitet mit dem Objektbestand seines übergeordneten Benutzers
@@ -47,7 +47,7 @@ Falls du keinen Clone-Benutzer erstellen möchtest:
    Administration → Benutzerverwaltung → Rechte
    ```
 
-2. **Benutzer auswählen**: Wähle `apiusergy`
+2. **Benutzer auswählen**: Wähle `my_api_user`
 
 3. **Berechtigungen setzen**:
    - ✅ DNS-Verwaltung aktivieren
@@ -71,7 +71,7 @@ Falls du keinen Clone-Benutzer erstellen möchtest:
 
 4. **Benutzer zuweisen**:
    - Suche nach einer Option wie "Zugewiesene Benutzer" oder "Berechtigungen"
-   - Füge `apiusergy` hinzu
+   - Füge `my_api_user` hinzu
 
 5. **DNS-Verwaltung erlauben**: Aktiviere die Berechtigung für DNS/Zonen-Verwaltung
 
@@ -120,7 +120,7 @@ Dies wird einen TXT-Record hinzufügen:
 | Normal | +, *, normal | Standard-Benutzer |
 | - | **clone** | **Arbeitet mit Parent-Objekten** ✅ |
 
-**Empfehlung**: Verwende `apiusergy` als **Clone-Benutzer** deines Haupt-Accounts.
+**Empfehlung**: Verwende `my_api_user` als **Clone-Benutzer** deines Haupt-Accounts.
 
 ## ❓ Troubleshooting
 
@@ -129,7 +129,7 @@ Dies wird einen TXT-Record hinzufügen:
 **Ursache**: API-Benutzer hat keinen Zugriff
 
 **Lösung**:
-1. Prüfe, ob `apiusergy` als Clone-Benutzer eingerichtet ist
+1. Prüfe, ob `my_api_user` als Clone-Benutzer eingerichtet ist
 2. Oder prüfe die Berechtigungen unter "Administration → Benutzerverwaltung → Rechte"
 
 ### Problem: "404 Not Found" bei Zone-Zugriff
@@ -157,7 +157,7 @@ Dies wird einen TXT-Record hinzufügen:
 ## ✅ Checkliste
 
 - [ ] Bei autodns.com eingeloggt
-- [ ] API-Benutzer `apiusergy` gefunden
+- [ ] API-Benutzer `my_api_user` gefunden
 - [ ] Substatus auf "clone" gesetzt ODER Berechtigungen zugewiesen
 - [ ] Änderungen gespeichert
 - [ ] `list_domains_zones.py` ausgeführt
