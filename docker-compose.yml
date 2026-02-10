@@ -1,0 +1,27 @@
+services:
+  certbot:
+    build: .
+    image: autodns-certbot:latest
+    container_name: autodns-certbot
+    user: "${USER_ID:-1000}:${GROUP_ID:-1000}"
+    env_file:
+      - .env
+    volumes:
+      # Persist certificates
+      - ./letsencrypt:/etc/letsencrypt
+      # Persist Certbot logs
+      - ./letsencrypt-log:/var/log/letsencrypt
+      # Persist Certbot work directory
+      - ./letsencrypt-lib:/var/lib/letsencrypt
+      # Mount hooks (if you want to edit them without rebuild)
+      - ./autodns_api.py:/opt/certbot/autodns_api.py:ro
+      - ./certbot_auth_hook.py:/opt/certbot/certbot_auth_hook.py:ro
+      - ./certbot_cleanup_hook.py:/opt/certbot/certbot_cleanup_hook.py:ro
+    # Override entrypoint to use a shell for easier command execution
+    # Remove this and use 'docker compose run' for actual certbot commands
+    # entrypoint: ["/bin/sh"]
+    # command: ["-c", "sleep infinity"]
+
+networks:
+  default:
+    name: autodns-network

@@ -1,0 +1,33 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Certbot certificates (will be mounted as volume)
+letsencrypt/
+letsencrypt-log/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Documentation
+*.md
+!requirements.txt
+
+# Example files
+example_*.py
+test_*.py
+list_*.py
+
+# Scripts (only needed on host, not in image)
+*.sh
+!docker-certbot.sh

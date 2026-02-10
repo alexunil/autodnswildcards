@@ -1,0 +1,28 @@
+# Environment variables
+.env
+
+# Let's Encrypt certificates (SENSITIVE!)
+letsencrypt/
+letsencrypt-log/
+letsencrypt-lib/
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Claude Code
+.claude/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
