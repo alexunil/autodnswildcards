@@ -58,9 +58,22 @@ if ! docker images | grep -q "autodns-certbot"; then
     echo ""
 fi
 
-# Create directories for certificates
+# Create directories for certificates (must exist before Docker mounts them)
+# If Docker creates them, they'll be owned by root and cause permission errors
 mkdir -p "$SCRIPT_DIR/letsencrypt"
 mkdir -p "$SCRIPT_DIR/letsencrypt-log"
+mkdir -p "$SCRIPT_DIR/letsencrypt-lib"
+
+# Check if directories are owned by root (common issue after first Docker run)
+if ! [ -O "$SCRIPT_DIR/letsencrypt" ] || ! [ -O "$SCRIPT_DIR/letsencrypt-log" ] || ! [ -O "$SCRIPT_DIR/letsencrypt-lib" ]; then
+    echo "⚠️  WARNING: Permission issue detected!"
+    echo "   Some directories are not owned by your user (likely owned by root)."
+    echo "   Run this command to fix:"
+    echo ""
+    echo "   sudo chown -R \$(id -u):\$(id -g) letsencrypt letsencrypt-log letsencrypt-lib"
+    echo ""
+    read -p "Press Enter to continue anyway, or Ctrl+C to abort and fix permissions first..."
+fi
 
 echo "🚀 Running certbot in Docker container..."
 echo ""

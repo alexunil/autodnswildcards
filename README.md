@@ -229,10 +229,17 @@ Wegen DNS-Caching bei Let's Encrypt kann der erste Versuch fehlschlagen.
 
 ### "Permission denied" bei Zertifikaten
 
+**Symptom:** Docker kann nicht in `letsencrypt*` Verzeichnisse schreiben
+
+**Ursache:** Die Verzeichnisse gehören root (passiert, wenn Docker die Verzeichnisse erstellt)
+
+**Lösung:**
 ```bash
-# Berechtigungen korrigieren
-sudo chown -R $USER:$USER ./letsencrypt*
+# Berechtigungen auf deinen User setzen
+sudo chown -R $(id -u):$(id -g) letsencrypt letsencrypt-log letsencrypt-lib
 ```
+
+**Vorbeugung:** Nutze das neueste `docker-certbot.sh` - es erstellt die Verzeichnisse vor Docker-Start mit korrekten Berechtigungen
 
 ### Zertifikat zu langsam
 
